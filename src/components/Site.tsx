@@ -3,8 +3,15 @@ import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "re
 import {
   Cpu, Network, ShieldCheck, Cloud, AppWindow, Lightbulb, ClipboardCheck, Server, HardDrive,
   Monitor, Layers, Wifi, Router, Cable, Lock, Globe, UserCheck, Mail, Phone, MapPin, ArrowRight,
-  Award, Target, Headset, TrendingUp, Menu, X, Zap, Database,
+  Award, Target, Headset, TrendingUp, Menu, X, Zap, Database, Laptop, Code2, Users, CloudUpload,
 } from "lucide-react";
+import heroIllustration from "@/assets/Hero_images/Futuristic Cloud Network Infrastructure.png";
+import heroComputingImg from "@/assets/Hero_images/computing.jpg";
+import heroNetworkingImg from "@/assets/Hero_images/Networking.jpg";
+import heroCybersecurityImg from "@/assets/Hero_images/Cybersecurity.jpg";
+import heroSoftwareImg from "@/assets/Hero_images/Software.jpg";
+import heroConsultingImg from "@/assets/Hero_images/Consulting.jpg";
+import heroAuditCloudImg from "@/assets/Hero_images/Audit & Cloud.jpg";
 
 const logoSrc = "/ennovations_logo.png?v=2";
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -149,9 +156,9 @@ function Header() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "glass py-3 shadow-[0_8px_30px_-18px_oklch(0.35_0.04_255/30%)]" : "py-5"}`}
+      className={`fixed inset-x-0 top-0 z-50 h-[68px] transition-all duration-300 ${scrolled ? "glass shadow-[0_8px_30px_-18px_oklch(0.35_0.04_255/30%)]" : "border-b border-border/60 bg-white/95 backdrop-blur-md"}`}
     >
-      <div className="site-shell flex items-center justify-between">
+      <div className="site-shell flex h-full items-center justify-between">
         <motion.a href="#top" className="inline-flex items-center" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
           <img src={logoSrc} alt="e-nnovations IT" className="h-8 w-auto sm:h-9" />
         </motion.a>
@@ -169,7 +176,7 @@ function Header() {
               <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-primary shadow-[0_0_10px_var(--brand)] transition-all duration-300 group-hover:w-full" />
             </motion.a>
           ))}
-          <MagneticButton href="#contact" className="!px-5 !py-2 text-sm">Get in touch</MagneticButton>
+          <MagneticButton href="/contact" className="!px-5 !py-2 text-sm">Get in touch</MagneticButton>
         </nav>
         <motion.button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" whileTap={{ scale: 0.9 }}>
           {open ? <X /> : <Menu />}
@@ -198,6 +205,13 @@ function Header() {
                   {l}
                 </motion.a>
               ))}
+              <a
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="mt-1 rounded-full bg-linear-to-r from-[#0875D1] to-[#12BDF5] px-4 py-2.5 text-center text-sm font-semibold text-white"
+              >
+                Get in touch
+              </a>
             </div>
           </motion.div>
         )}
@@ -206,128 +220,711 @@ function Header() {
   );
 }
 
-const orbit = [
-  { icon: Cpu, color: "#3b82f6" },
-  { icon: Network, color: "#06b6d4" },
-  { icon: ShieldCheck, color: "#22c55e" },
-  { icon: Cloud, color: "#8b5cf6" },
-  { icon: AppWindow, color: "#f59e0b" },
-  { icon: Lightbulb, color: "#ef4444" },
+const heroCategories = [
+  {
+    label: "Computing",
+    icon: Laptop,
+    img: heroComputingImg,
+    desc: "Endpoint devices, enterprise servers, storage, and hyperconverged infrastructure built for modern performance.",
+  },
+  {
+    label: "Networking",
+    icon: Network,
+    img: heroNetworkingImg,
+    desc: "High-speed switches, routers, Wi-Fi, SD-WAN, and structured cabling for seamless, resilient connectivity.",
+  },
+  {
+    label: "Cybersecurity",
+    icon: ShieldCheck,
+    img: heroCybersecurityImg,
+    desc: "Layered firewalls, SASE, breach defence, and cloud protection safeguarding your people, data, and systems.",
+  },
+  {
+    label: "Software",
+    icon: Code2,
+    img: heroSoftwareImg,
+    desc: "Operating systems, productivity suites, virtualization, and enterprise licensing backed by global OEMs.",
+  },
+  {
+    label: "Consulting",
+    icon: Users,
+    img: heroConsultingImg,
+    desc: "Expert guidance across virtualization, migrations, and data centre relocation for measurable outcomes.",
+  },
+  {
+    label: "Audit & Cloud",
+    icon: CloudUpload,
+    img: heroAuditCloudImg,
+    desc: "VAPT audits, compliance readiness, and seamless cloud strategy and migration across AWS, Azure, and GCP.",
+  },
 ];
 
-function SiteAtmosphere() {
-  const sparks = [
-    { t: "12%", l: "8%", d: "0s" },
-    { t: "22%", l: "78%", d: "0.6s" },
-    { t: "48%", l: "18%", d: "1.2s" },
-    { t: "62%", l: "88%", d: "0.3s" },
-    { t: "74%", l: "42%", d: "1.8s" },
-    { t: "86%", l: "66%", d: "0.9s" },
-    { t: "34%", l: "52%", d: "1.4s" },
-    { t: "58%", l: "30%", d: "2.1s" },
-  ];
+function HeroBgAnimation({ topic }: { topic: string }) {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
-      <div className="aurora-bg absolute inset-0 opacity-90" />
-      <div className="animate-float-orb absolute -left-24 top-16 size-[28rem] rounded-full bg-primary/20 blur-[110px]" />
-      <div className="animate-float-orb absolute -right-20 top-[28%] size-[24rem] rounded-full bg-accent/25 blur-[100px]" style={{ animationDelay: "2s" }} />
-      <div className="animate-float-orb absolute left-[35%] bottom-[-6rem] size-[30rem] rounded-full bg-accent/20 blur-[120px]" style={{ animationDelay: "4s" }} />
-      {sparks.map((s, i) => (
-        <span key={i} className="animate-sparkle absolute size-1.5 rounded-full bg-primary" style={{ top: s.t, left: s.l, animationDelay: s.d, boxShadow: "0 0 12px var(--brand)" }} />
-      ))}
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-[0.26]">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={topic}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          {/* 1. DEFAULT: Clean Architectural Multi-Stream IT Data Flow */}
+          {topic === "default" && (
+            <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+              {[
+                { d: "M -40 160 C 240 80, 480 240, 760 160 S 1060 90, 1240 170", dur: 4.8 },
+                { d: "M -40 280 C 260 200, 500 360, 780 280 S 1060 210, 1240 290", dur: 5.6 },
+                { d: "M -40 400 C 240 330, 520 470, 800 390 S 1060 330, 1240 410", dur: 6.4 },
+              ].map((stream, i) => (
+                <g key={i}>
+                  <path d={stream.d} stroke="#0875D1" strokeOpacity="0.24" strokeWidth="1.5" />
+                  <motion.path
+                    d={stream.d}
+                    stroke="#12BDF5"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeDasharray="70 520"
+                    animate={{ strokeDashoffset: [590, 0] }}
+                    transition={{ duration: stream.dur, delay: i * 0.6, repeat: Infinity, ease: "linear" }}
+                  />
+                </g>
+              ))}
+              {/* Clean synchronized infrastructure nodes along the flow */}
+              {[
+                [210, 138],
+                [480, 298],
+                [350, 396],
+                [690, 178],
+                [810, 388],
+              ].map(([cx, cy], i) => (
+                <g key={`${cx}-${cy}`}>
+                  <motion.circle
+                    cx={cx}
+                    cy={cy}
+                    r="6"
+                    stroke="#0EA5E9"
+                    strokeWidth="1.4"
+                    animate={{ r: [5, 22], opacity: [0.6, 0] }}
+                    transition={{ duration: 3.2, delay: i * 0.55, repeat: Infinity, ease: "easeOut" }}
+                  />
+                  <circle cx={cx} cy={cy} r="3.8" fill="#0875D1" />
+                </g>
+              ))}
+            </svg>
+          )}
+
+          {/* 2. COMPUTING: Full-Canvas CPU Chip Bus Pulses + Server Rack Load Bars */}
+          {topic === "Computing" && (
+            <div className="absolute inset-0">
+              <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+                {/* Processor core */}
+                <motion.rect
+                  x="410"
+                  y="110"
+                  width="76"
+                  height="76"
+                  rx="14"
+                  fill="#FFFFFF"
+                  fillOpacity="0.85"
+                  stroke="#0875D1"
+                  strokeWidth="2"
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ originX: "448px", originY: "148px" }}
+                />
+                <rect x="428" y="128" width="40" height="40" rx="8" fill="#12BDF5" fillOpacity="0.2" stroke="#0EA5E9" strokeWidth="1.5" />
+                {/* Full-width orthogonal circuit traces radiating from CPU */}
+                {[
+                  "M 410 132 H 260 L 210 82 H 0",
+                  "M 410 164 H 290 L 240 214 H 0",
+                  "M 448 186 V 295 L 388 355 V 600",
+                  "M 486 148 H 720 L 780 208 H 1200",
+                  "M 0 430 H 220 L 280 370 H 640 L 700 430 H 1200",
+                ].map((d, i) => (
+                  <g key={d}>
+                    <path d={d} stroke="#0875D1" strokeOpacity="0.22" strokeWidth="1.8" />
+                    <motion.path
+                      d={d}
+                      stroke="#12BDF5"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeDasharray="40 260"
+                      animate={{ strokeDashoffset: [300, 0] }}
+                      transition={{ duration: 2.4 + i * 0.35, repeat: Infinity, ease: "linear" }}
+                    />
+                  </g>
+                ))}
+              </svg>
+              {/* Animated Server CPU Load Equalizer */}
+              <div className="hidden sm:flex absolute left-[34%] bottom-[22%] items-end gap-1.5 rounded-xl border border-[#0875D1]/20 bg-white/80 px-3.5 py-2.5 shadow-sm backdrop-blur-sm">
+                {[28, 46, 34, 54, 40, 24].map((h, i) => (
+                  <motion.span
+                    key={i}
+                    animate={{ height: [h * 0.45, h, h * 0.6, h * 0.9, h * 0.45] }}
+                    transition={{ duration: 1.6 + i * 0.18, repeat: Infinity, ease: "easeInOut" }}
+                    className="w-2 rounded-full bg-linear-to-t from-[#0875D1] to-[#12BDF5]"
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 3. NETWORKING: Full-Canvas Concentric Signal Waves + Curved Mesh Packet Routing */}
+          {topic === "Networking" && (
+            <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+              {[0, 1, 2].map((i) => (
+                <motion.circle
+                  key={i}
+                  cx="445"
+                  cy="175"
+                  r="18"
+                  stroke="#12BDF5"
+                  strokeWidth="2"
+                  animate={{ r: [18, 220], opacity: [0.65, 0] }}
+                  transition={{ duration: 3.4, delay: i * 1.1, repeat: Infinity, ease: "easeOut" }}
+                />
+              ))}
+              <circle cx="445" cy="175" r="7" fill="#0875D1" />
+              {[
+                "M 445 175 Q 260 120 40 210",
+                "M 445 175 Q 320 260 220 430",
+                "M 445 175 Q 680 110 1160 190",
+                "M 220 430 Q 450 480 680 390",
+                "M 680 390 Q 920 340 1160 440",
+                "M 40 210 Q 120 360 220 430",
+              ].map((d, i) => (
+                <g key={d}>
+                  <path d={d} stroke="#0875D1" strokeOpacity="0.24" strokeWidth="1.6" strokeDasharray="5 6" />
+                  <motion.path
+                    d={d}
+                    stroke="#0EA5E9"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeDasharray="24 240"
+                    animate={{ strokeDashoffset: [264, 0] }}
+                    transition={{ duration: 2 + i * 0.3, repeat: Infinity, ease: "linear" }}
+                  />
+                </g>
+              ))}
+              {[
+                [40, 210],
+                [220, 430],
+                [680, 390],
+                [1160, 190],
+              ].map(([cx, cy], i) => (
+                <motion.circle
+                  key={`${cx}-${cy}`}
+                  cx={cx}
+                  cy={cy}
+                  r="5.5"
+                  fill="#12BDF5"
+                  animate={{ scale: [1, 1.45, 1] }}
+                  transition={{ duration: 2, delay: i * 0.4, repeat: Infinity, ease: "easeInOut" }}
+                />
+              ))}
+            </svg>
+          )}
+
+          {/* 4. CYBERSECURITY: Active Firewall Shield, Lock Core & Blocked Threat Vectors */}
+          {topic === "Cybersecurity" && (
+            <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+              {/* Outer encrypted firewall rings */}
+              <motion.circle
+                cx="450"
+                cy="285"
+                r="175"
+                stroke="#0875D1"
+                strokeOpacity="0.32"
+                strokeWidth="1.6"
+                strokeDasharray="14 8 4 8"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+                style={{ originX: "450px", originY: "285px" }}
+              />
+              <motion.circle
+                cx="450"
+                cy="285"
+                r="128"
+                stroke="#0EA5E9"
+                strokeOpacity="0.4"
+                strokeWidth="1.6"
+                strokeDasharray="6 10"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                style={{ originX: "450px", originY: "285px" }}
+              />
+
+              {/* Incoming threat vectors stopped at the firewall perimeter */}
+              {[
+                { x1: 60, y1: 110, x2: 315, y2: 205, d: 0 },
+                { x1: 90, y1: 480, x2: 318, y2: 365, d: 0.9 },
+                { x1: 820, y1: 120, x2: 590, y2: 205, d: 1.7 },
+                { x1: 810, y1: 465, x2: 588, y2: 365, d: 2.3 },
+              ].map((t, i) => (
+                <g key={i}>
+                  <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="#0875D1" strokeOpacity="0.18" strokeWidth="1.4" strokeDasharray="4 6" />
+                  <motion.line
+                    x1={t.x1}
+                    y1={t.y1}
+                    x2={t.x2}
+                    y2={t.y2}
+                    stroke="#0EA5E9"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeDasharray="24 260"
+                    animate={{ strokeDashoffset: [284, 0] }}
+                    transition={{ duration: 2.2, delay: t.d, repeat: Infinity, ease: "easeIn" }}
+                  />
+                  {/* Firewall block ripple at impact point */}
+                  <motion.circle
+                    cx={t.x2}
+                    cy={t.y2}
+                    r="6"
+                    stroke="#12BDF5"
+                    strokeWidth="2"
+                    animate={{ r: [4, 24], opacity: [0.8, 0] }}
+                    transition={{ duration: 2.2, delay: t.d + 1.5, repeat: Infinity, ease: "easeOut" }}
+                  />
+                </g>
+              ))}
+
+              {/* Central Cybersecurity Shield */}
+              <motion.path
+                d="M 450 205 L 512 230 V 286 C 512 328 486 358 450 374 C 414 358 388 328 388 286 V 230 L 450 205 Z"
+                fill="#FFFFFF"
+                fillOpacity="0.88"
+                stroke="#0875D1"
+                strokeWidth="2.6"
+                strokeLinejoin="round"
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                style={{ originX: "450px", originY: "285px" }}
+              />
+
+              {/* Padlock inside the Shield */}
+              <path
+                d="M 436 282 V 270 A 14 14 0 0 1 464 270 V 282"
+                stroke="#0875D1"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <rect x="429" y="282" width="42" height="32" rx="6" fill="#12BDF5" fillOpacity="0.22" stroke="#0875D1" strokeWidth="2.2" />
+              <circle cx="450" cy="296" r="3.5" fill="#0875D1" />
+              <line x1="450" y1="299" x2="450" y2="306" stroke="#0875D1" strokeWidth="2.2" strokeLinecap="round" />
+
+              {/* Vertical security scan line sweeping across the shield */}
+              <motion.line
+                x1="392"
+                x2="508"
+                y1="215"
+                y2="215"
+                stroke="#12BDF5"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                animate={{ y1: [218, 362, 218], y2: [218, 362, 218], opacity: [0.3, 0.95, 0.3] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </svg>
+          )}
+
+          {/* 5. SOFTWARE: Laptop Workstation, Collaborating Developers, App Windows & Build Pipelines */}
+          {topic === "Software" && (
+            <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+              {/* Animated API / Git commit pipelines connecting developers, laptop, and app/database */}
+              {[
+                { d: "M 180 215 Q 290 215 365 265", dur: 2.4 },
+                { d: "M 535 265 Q 640 215 745 215", dur: 2.6 },
+                { d: "M 450 350 V 455 H 640", dur: 2.8 },
+                { d: "M 180 250 V 415 H 355", dur: 3.1 },
+              ].map((p, i) => (
+                <g key={i}>
+                  <path d={p.d} stroke="#0875D1" strokeOpacity="0.22" strokeWidth="1.6" strokeDasharray="5 6" />
+                  <motion.path
+                    d={p.d}
+                    stroke="#12BDF5"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    strokeDasharray="28 240"
+                    animate={{ strokeDashoffset: [268, 0] }}
+                    transition={{ duration: p.dur, delay: i * 0.3, repeat: Infinity, ease: "linear" }}
+                  />
+                </g>
+              ))}
+
+              {/* Central Laptop Workstation with Live Typing Code */}
+              <motion.g
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                {/* Laptop screen bezel */}
+                <rect x="365" y="210" width="170" height="112" rx="12" fill="#FFFFFF" fillOpacity="0.9" stroke="#0875D1" strokeWidth="2.4" />
+                {/* Window dots */}
+                <circle cx="383" cy="226" r="3" fill="#0875D1" fillOpacity="0.55" />
+                <circle cx="394" cy="226" r="3" fill="#12BDF5" />
+                <circle cx="405" cy="226" r="3" fill="#0EA5E9" fillOpacity="0.65" />
+                {/* Live typing code bars inside laptop screen */}
+                {[
+                  { y: 244, w: 96, d: 0 },
+                  { y: 260, w: 124, d: 0.35 },
+                  { y: 276, w: 78, d: 0.7 },
+                  { y: 292, w: 112, d: 1.05 },
+                ].map((line, i) => (
+                  <motion.rect
+                    key={i}
+                    x="384"
+                    y={line.y}
+                    height="7"
+                    rx="3.5"
+                    fill={i % 2 === 0 ? "#0875D1" : "#12BDF5"}
+                    fillOpacity="0.55"
+                    animate={{ width: [0, line.w, line.w, 0] }}
+                    transition={{ duration: 4, delay: line.d, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                ))}
+                {/* Laptop base / keyboard deck */}
+                <path d="M 342 322 H 558 L 544 342 H 356 L 342 322 Z" fill="#FFFFFF" fillOpacity="0.9" stroke="#0875D1" strokeWidth="2.2" strokeLinejoin="round" />
+                <line x1="422" y1="331" x2="478" y2="331" stroke="#12BDF5" strokeWidth="2.4" strokeLinecap="round" />
+              </motion.g>
+
+              {/* Left Developer / Worker Node */}
+              <motion.g
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 5, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <circle cx="150" cy="215" r="34" fill="#FFFFFF" fillOpacity="0.88" stroke="#0875D1" strokeWidth="2" />
+                <circle cx="150" cy="204" r="10" stroke="#0875D1" strokeWidth="2" fill="#12BDF5" fillOpacity="0.2" />
+                <path d="M 131 232 C 131 221 169 221 169 232" stroke="#0875D1" strokeWidth="2" strokeLinecap="round" />
+              </motion.g>
+
+              {/* Right Developer / Worker Node */}
+              <motion.g
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 5.2, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <circle cx="775" cy="215" r="34" fill="#FFFFFF" fillOpacity="0.88" stroke="#0875D1" strokeWidth="2" />
+                <circle cx="775" cy="204" r="10" stroke="#0875D1" strokeWidth="2" fill="#12BDF5" fillOpacity="0.2" />
+                <path d="M 756 232 C 756 221 794 221 794 232" stroke="#0875D1" strokeWidth="2" strokeLinecap="round" />
+              </motion.g>
+
+              {/* Connected Software App Window (Bottom Right) */}
+              <motion.g
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4.8, delay: 0.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <rect x="640" y="410" width="118" height="78" rx="10" fill="#FFFFFF" fillOpacity="0.88" stroke="#0EA5E9" strokeWidth="2" />
+                <line x1="640" y1="430" x2="758" y2="430" stroke="#0EA5E9" strokeOpacity="0.4" strokeWidth="1.6" />
+                <rect x="654" y="442" width="38" height="32" rx="5" fill="#12BDF5" fillOpacity="0.22" stroke="#0875D1" strokeWidth="1.4" />
+                <line x1="702" y1="448" x2="744" y2="448" stroke="#0875D1" strokeWidth="2" strokeLinecap="round" />
+                <line x1="702" y1="460" x2="736" y2="460" stroke="#12BDF5" strokeWidth="2" strokeLinecap="round" />
+                <line x1="702" y1="472" x2="740" y2="472" stroke="#0875D1" strokeOpacity="0.5" strokeWidth="2" strokeLinecap="round" />
+              </motion.g>
+
+              {/* Rotating Software Build Gear */}
+              <motion.g
+                animate={{ rotate: 360 }}
+                transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                style={{ originX: "450px", originY: "130px" }}
+              >
+                <circle cx="450" cy="130" r="24" stroke="#0EA5E9" strokeWidth="2.2" strokeDasharray="7 6" />
+                <circle cx="450" cy="130" r="10" stroke="#0875D1" strokeWidth="2" fill="#FFFFFF" fillOpacity="0.85" />
+              </motion.g>
+            </svg>
+          )}
+
+          {/* 6. CONSULTING: Full-Canvas Rising Strategy Bar Chart + Growth Trajectory */}
+          {topic === "Consulting" && (
+            <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+              {[
+                { x: 90, h: 55 },
+                { x: 165, h: 90 },
+                { x: 240, h: 125 },
+                { x: 315, h: 165 },
+                { x: 390, h: 215 },
+                { x: 465, h: 270 },
+                { x: 540, h: 320 },
+              ].map((b, i) => (
+                <motion.rect
+                  key={b.x}
+                  x={b.x}
+                  y={500 - b.h}
+                  width="36"
+                  height={b.h}
+                  rx="8"
+                  fill="url(#consultBar)"
+                  initial={{ scaleY: 0 }}
+                  animate={{ scaleY: [0.75, 1, 0.85, 1] }}
+                  transition={{ duration: 3, delay: i * 0.18, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ originY: "500px" }}
+                />
+              ))}
+              <path d="M 30 470 Q 260 400 440 265 T 960 95" stroke="#0875D1" strokeOpacity="0.28" strokeWidth="2.4" />
+              <motion.path
+                d="M 30 470 Q 260 400 440 265 T 960 95"
+                stroke="#12BDF5"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeDasharray="75 480"
+                animate={{ strokeDashoffset: [555, 0] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.circle
+                cx="560"
+                cy="205"
+                r="7"
+                fill="#0EA5E9"
+                animate={{ scale: [1, 1.5, 1] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <defs>
+                <linearGradient id="consultBar" x1="0" y1="0" x2="0" y2="1">
+                  <stop stopColor="#12BDF5" stopOpacity="0.5" />
+                  <stop offset="1" stopColor="#0875D1" stopOpacity="0.08" />
+                </linearGradient>
+              </defs>
+            </svg>
+          )}
+
+          {/* 7. AUDIT & CLOUD: Full-Canvas Floating Clouds + Upward Sync Streams + Checkmark Pulse */}
+          {topic === "Audit & Cloud" && (
+            <svg className="absolute inset-0 size-full" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+              <motion.path
+                d="M 365 215 H 525 A 36 36 0 0 0 525 143 A 52 52 0 0 0 423 130 A 40 40 0 0 0 365 215 Z"
+                fill="#FFFFFF"
+                fillOpacity="0.88"
+                stroke="#0EA5E9"
+                strokeWidth="2.2"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <motion.path
+                d="M 90 165 H 215 A 26 26 0 0 0 215 113 A 36 36 0 0 0 144 104 A 28 28 0 0 0 90 165 Z"
+                fill="#12BDF5"
+                fillOpacity="0.1"
+                stroke="#0875D1"
+                strokeOpacity="0.3"
+                strokeWidth="1.6"
+                animate={{ x: [0, 26, 0] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <motion.path
+                d="M 240 420 H 360 A 24 24 0 0 0 360 372 A 34 34 0 0 0 293 364 A 26 26 0 0 0 240 420 Z"
+                fill="#12BDF5"
+                fillOpacity="0.12"
+                stroke="#0875D1"
+                strokeOpacity="0.32"
+                strokeWidth="1.6"
+                animate={{ x: [0, -24, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              />
+              {[410, 445, 480].map((x, i) => (
+                <motion.line
+                  key={x}
+                  x1={x}
+                  y1="360"
+                  x2={x}
+                  y2="235"
+                  stroke="#12BDF5"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeDasharray="16 110"
+                  animate={{ strokeDashoffset: [0, 126] }}
+                  transition={{ duration: 1.8 + i * 0.25, repeat: Infinity, ease: "linear" }}
+                />
+              ))}
+              <motion.path
+                d="M 426 176 L 442 192 L 474 158"
+                stroke="#0875D1"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: [0, 1, 1, 0] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </svg>
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
 
 function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const op = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const floatY = useSpring(0, { stiffness: 40, damping: 20 });
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [highlightWord, setHighlightWord] = useState<number>(-1);
+
   useEffect(() => {
-    const id = setInterval(() => floatY.set(Math.sin(Date.now() / 900) * 10), 40);
-    return () => clearInterval(id);
-  }, [floatY]);
-  const words = ["Build", "Smarter", "Infrastructure"];
+    let intervalId: number | undefined;
+    const startTimer = window.setTimeout(() => {
+      setHighlightWord(0);
+      intervalId = window.setInterval(() => {
+        setHighlightWord((prev) => (prev + 1) % 3);
+      }, 1500);
+    }, 650);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId !== undefined) window.clearInterval(intervalId);
+    };
+  }, []);
+
+  const selected = activeIdx !== null ? heroCategories[activeIdx] : null;
+  const heroImages = [
+    { key: "default", src: heroIllustration, alt: "e-nnovations IT 3D Cloud, Server, Cybersecurity and Network Infrastructure" },
+    ...heroCategories.map((c) => ({ key: c.label, src: c.img, alt: `${c.label} — e-nnovations IT Solutions` })),
+  ];
+  const activeKey = selected ? selected.label : "default";
+
   return (
-    <section id="top" ref={ref} className="relative z-10 flex min-h-dvh items-center overflow-visible bg-background pt-20 sm:pt-24 lg:h-dvh lg:max-h-dvh">
-      <motion.div style={{ y, opacity: op }} className="site-shell relative grid w-full items-center gap-6 py-4 pb-8 lg:grid-cols-2 lg:gap-10 lg:pb-4 xl:gap-14">
-        <div className="min-w-0" style={{ perspective: 900 }}>
-          <motion.span
-            initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.7, ease }}
-            className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs text-primary shadow-[0_0_24px_-6px_var(--brand)] sm:px-4 sm:text-sm"
+    <section
+      id="top"
+      className="relative z-10 mt-[68px] flex min-h-[calc(100dvh-68px)] w-full flex-col justify-between overflow-hidden bg-linear-to-r from-white via-[#F6FAFF] to-[#DCEEFF]"
+    >
+      {/* Dynamic topic-aware motion background */}
+      <HeroBgAnimation topic={activeKey} />
+
+      {/* Seamless full-bleed right-side hero image crossfade (default + 6 categories, zero blink) */}
+      <div className="pointer-events-none absolute top-4 right-0 bottom-20 hidden w-[54%] overflow-hidden lg:block">
+        {heroImages.map((item) => {
+          const isOn = item.key === activeKey;
+          return (
+            <motion.img
+              key={item.key}
+              src={item.src}
+              alt={item.alt}
+              initial={false}
+              animate={{
+                opacity: isOn ? 1 : 0,
+                scale: isOn ? 1 : 1.05,
+              }}
+              transition={{
+                opacity: { duration: 0.65, ease: "easeInOut" },
+                scale: { duration: 0.85, ease: "easeOut" },
+              }}
+              className="absolute inset-0 size-full object-cover object-center brightness-105 contrast-105 saturate-110 will-change-transform"
+              style={{
+                zIndex: isOn ? 1 : 0,
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 18%, rgba(0,0,0,0.92) 42%, black 100%), linear-gradient(to top, transparent 0%, black 16%, black 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 18%, rgba(0,0,0,0.92) 42%, black 100%)",
+                maskComposite: "intersect",
+              }}
+            />
+          );
+        })}
+        {/* Soft white/blue blend along bottom so illustration melts cleanly into the white category bar */}
+        <div className="absolute inset-x-0 bottom-0 z-10 h-32 bg-linear-to-t from-white via-white/80 to-transparent" />
+      </div>
+
+      {/* Main Split Hero Content */}
+      <div className="site-shell relative z-10 my-auto grid w-full items-center gap-6 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:grid-cols-[0.9fr_1.1fr] lg:pt-16">
+        {/* Left Section — exact corporate editorial hierarchy */}
+        <div className="min-w-0">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.12, duration: 0.7, ease }}
+            className="text-[clamp(2.75rem,5.2vw,4.75rem)] font-extrabold leading-[1.03] tracking-tight text-[#092B62]"
           >
-            <Zap className="size-4 shrink-0" /> <span className="truncate">IT Infrastructure Solutions & Services · Bengaluru</span>
-          </motion.span>
-          <h1 className="hero-glow mt-4 text-[clamp(2.4rem,6vw,4.75rem)] font-extrabold leading-[1.05] sm:mt-5">
-            {words.map((w, i) => (
-              <motion.span
-                key={w}
-                className={`block ${i === 2 ? "text-gradient" : ""}`}
-                initial={{ opacity: 0, y: 70, rotateX: -75, filter: "blur(10px)" }}
-                animate={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
-                transition={{ delay: 0.2 + i * 0.18, duration: 0.85, ease }}
-                style={{ transformOrigin: "bottom" }}
-              >
-                {w}
-              </motion.span>
-            ))}
-          </h1>
-          <Typewriter
-            text="End-to-end IT infrastructure solutions and services to keep your organization secure, connected, and ready for what's next."
-            className="mt-4 max-w-2xl min-h-[4.5rem] text-sm text-muted-foreground sm:mt-5 sm:min-h-[3.5rem] sm:text-base lg:text-lg"
-            startDelay={900}
-            speed={26}
-          />
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.6 }} className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
-            <MagneticButton href="#services">
-              Explore services <ArrowRight className="size-4 transition duration-300 group-hover:translate-x-1.5" />
-            </MagneticButton>
-            <MagneticButton href="#contact" primary={false}>Talk to an expert</MagneticButton>
+            {["Build", "Smarter", "Infrastructure"].map((word, idx) => {
+              const isHighlighted = highlightWord === idx;
+              return (
+                <motion.span
+                  key={word}
+                  animate={{
+                    color: isHighlighted ? "#0EA5E9" : "#092B62",
+                    x: isHighlighted ? 4 : 0,
+                  }}
+                  transition={{ duration: 0.65, ease: "easeInOut" }}
+                  className="block will-change-transform"
+                >
+                  {word}
+                </motion.span>
+              );
+            })}
+          </motion.h1>
+
+          {/* Signature royal-blue to subtle orange accent underline */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.25, duration: 0.6, ease }}
+            className="mt-3 flex h-[3px] w-32 origin-left overflow-hidden rounded-full"
+          >
+            <span className="h-full w-2/3 bg-linear-to-r from-[#0875D1] to-[#12BDF5]" />
+            <span className="h-full w-1/3 bg-linear-to-r from-[#F97316] to-transparent" />
           </motion.div>
         </div>
-        <motion.div style={{ y: floatY }} className="relative mx-auto aspect-square w-[min(100%,20rem)] overflow-visible sm:w-[min(100%,24rem)] lg:w-[min(100%,28rem)] xl:w-[min(100%,30rem)]">
-          {[1, 0.7, 0.42].map((s, i) => (
-            <motion.div
-              key={s}
-              className="absolute left-1/2 top-1/2 rounded-full border border-primary/30 shadow-[0_0_28px_-10px_var(--brand)]"
-              style={{ width: `${s * 100}%`, height: `${s * 100}%`, marginLeft: `${-s * 50}%`, marginTop: `${-s * 50}%` }}
-              animate={{ rotate: i % 2 ? -360 : 360 }}
-              transition={{ duration: 30 + i * 10, repeat: Infinity, ease: "linear" }}
-            >
-              <span className="absolute -top-1.5 left-1/2 size-2.5 rounded-full bg-accent shadow-[0_0_18px_var(--brand-glow)] sm:size-3" />
-            </motion.div>
-          ))}
+
+        {/* Mobile/Tablet Hero Image Preview */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-[0_20px_50px_-20px_rgba(9,43,98,0.35)] lg:hidden">
+          {heroImages.map((item) => {
+            const isOn = item.key === activeKey;
+            return (
+              <motion.img
+                key={item.key}
+                src={item.src}
+                alt={item.alt}
+                initial={false}
+                animate={{ opacity: isOn ? 1 : 0, scale: isOn ? 1 : 1.05 }}
+                transition={{ duration: 0.55, ease: "easeInOut" }}
+                className="absolute inset-0 size-full object-cover object-center"
+                style={{ zIndex: isOn ? 1 : 0 }}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Bottom 6 Service Categories Strip — click to preview each image in Hero */}
+      <div className="relative z-20 w-full bg-linear-to-t from-white via-white/95 to-transparent pt-4 pb-6 sm:pb-8">
+        <div className="site-shell">
           <motion.div
-            className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-primary text-4xl font-extrabold text-primary-foreground shadow-[0_0_45px_-6px_var(--brand),0_0_80px_-14px_var(--brand-glow)] sm:size-24 sm:text-5xl lg:size-28 lg:text-6xl"
-            style={{ fontFamily: "var(--font-display)" }}
-            animate={{ scale: [1, 1.06, 1], rotateY: [0, 8, 0, -8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6, ease }}
+            className="grid grid-cols-2 gap-y-4 sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-[#092B62]/15"
           >
-            IT
-          </motion.div>
-          <motion.div className="absolute inset-0 overflow-visible" animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }}>
-            {orbit.map(({ icon: Icon, color }, i) => {
-              const a = (i / orbit.length) * Math.PI * 2;
-              const radius = 38;
+            {heroCategories.map((cat, i) => {
+              const Icon = cat.icon;
+              const isOn = activeIdx === i;
               return (
-                <motion.div
-                  key={i}
-                  className="orbit-glow absolute grid size-10 place-items-center rounded-2xl bg-white/95 backdrop-blur sm:size-12 lg:size-14"
-                  style={{ left: `${50 + radius * Math.cos(a)}%`, top: `${50 + radius * Math.sin(a)}%`, translate: "-50% -50%", color, animationDelay: `${i * 0.35}s` }}
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                <button
+                  key={cat.label}
+                  type="button"
+                  onClick={() => setActiveIdx(isOn ? null : i)}
+                  className={`group relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl px-3 py-2 text-center transition-all duration-300 hover:-translate-y-1 ${
+                    isOn ? "bg-[#0875D1]/10" : "hover:bg-[#0875D1]/5"
+                  }`}
                 >
-                  <Icon className="size-5 sm:size-6" style={{ color, filter: `drop-shadow(0 0 10px ${color})` }} />
-                </motion.div>
+                  <Icon
+                    className={`size-7 transition-colors duration-300 sm:size-8 ${
+                      isOn ? "text-[#12BDF5]" : "text-[#0875D1] group-hover:text-[#12BDF5]"
+                    }`}
+                    strokeWidth={1.6}
+                  />
+                  <span
+                    className={`text-xs font-semibold sm:text-sm ${
+                      isOn ? "text-[#0875D1]" : "text-[#092B62]"
+                    }`}
+                  >
+                    {cat.label}
+                  </span>
+                  {isOn && (
+                    <motion.span
+                      layoutId="hero-cat-underline"
+                      className="absolute bottom-0 left-1/4 right-1/4 h-0.5 rounded-full bg-linear-to-r from-[#0875D1] to-[#12BDF5]"
+                    />
+                  )}
+                </button>
               );
             })}
           </motion.div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -335,7 +932,7 @@ function Hero() {
 function Marquee() {
   const items = ["Computing", "Networking", "Cybersecurity", "Software", "Consulting", "Audit & Cloud"];
   return (
-    <div className="relative overflow-hidden border-y border-border bg-secondary/40 py-5">
+    <div className="relative z-20 overflow-hidden border-y border-border bg-secondary/80 py-5 backdrop-blur-sm">
       <div className="animate-marquee flex w-max gap-12">
         {[...items, ...items, ...items, ...items].map((t, i) => (
           <span key={i} className="flex items-center gap-12 text-xl font-semibold text-muted-foreground" style={{ fontFamily: "var(--font-display)" }}>
@@ -368,7 +965,7 @@ function About() {
     { big: "Focused", label: "on Reliability, Security & Scalability", icon: Target, hint: "Built for uptime and growth" },
   ];
   return (
-    <section id="about" className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+    <section id="about" className="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28">
       <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-0 h-64 -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--brand)_12%,transparent),transparent_70%)]" />
       <div className="site-shell relative">
         <SectionHead tag="Who we are" title={<>A trusted IT infrastructure partner for <span className="text-gradient">modern businesses</span></>}
@@ -412,14 +1009,14 @@ function Services() {
           text="From computing and networking to cloud, security, software, and consulting — the right technology, backed by expert guidance and dedicated support." />
         <motion.div variants={staggerParent} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} className="grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
           {services.map((s) => (
-            <motion.div key={s.t} variants={staggerChild} whileHover={{ y: -10 }} transition={{ duration: 0.35 }} className="group relative h-full min-h-[280px] overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-[0_0_0_0_transparent] hover:shadow-[0_18px_40px_-24px_var(--brand)]">
-              <img src={s.img} alt="" className="absolute inset-0 size-full object-cover opacity-0 scale-110 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100" loading="lazy" />
-              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/55 to-black/25 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <motion.div key={s.t} variants={staggerChild} whileHover={{ y: -10 }} transition={{ duration: 0.35 }} className="group relative h-full min-h-[280px] overflow-hidden rounded-3xl border border-primary/25 bg-slate-950 p-8 shadow-[0_14px_34px_-22px_rgba(9,43,98,0.45)] transition-shadow duration-300 hover:shadow-[0_22px_48px_-20px_var(--brand)]">
+              <img src={s.img} alt={s.t} className="absolute inset-0 size-full object-cover scale-100 transition-transform duration-700 ease-out group-hover:scale-110" loading="lazy" />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-950/90 via-slate-950/55 to-slate-950/25 transition-opacity duration-500 group-hover:from-slate-950/85 group-hover:via-slate-950/45" />
               <div className="relative z-10 flex h-full min-h-[220px] flex-col">
-                <div className="transition duration-300 group-hover:brightness-0 group-hover:invert"><AnimIcon icon={s.icon} /></div>
-                <h3 className="mt-6 text-2xl font-bold transition-colors duration-300 group-hover:text-white">{s.t}</h3>
-                <p className="mt-3 text-muted-foreground transition-colors duration-300 group-hover:text-white/90">{s.d}</p>
-                <div className="mt-auto pt-6"><div className="h-0.5 w-12 bg-primary transition-all duration-500 group-hover:w-full group-hover:bg-white" /></div>
+                <div className="brightness-0 invert"><AnimIcon icon={s.icon} /></div>
+                <h3 className="mt-6 text-2xl font-bold text-white">{s.t}</h3>
+                <p className="mt-3 text-white/85">{s.d}</p>
+                <div className="mt-auto pt-6"><div className="h-0.5 w-12 bg-sky-400 transition-all duration-500 group-hover:w-full group-hover:bg-white" /></div>
               </div>
             </motion.div>
           ))}
@@ -613,7 +1210,7 @@ function Networking() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   return (
-    <section ref={ref} className="relative overflow-hidden bg-secondary/30 py-16 sm:py-24 lg:py-28">
+    <section ref={ref} className="relative overflow-hidden border-t border-border/60 bg-white py-16 sm:py-24 lg:py-28">
       <motion.div style={{ y: imgY }} className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-20 sm:w-1/2">
         <img src="/services/networking.jpg" alt="" className="size-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-l from-transparent to-background" />
@@ -706,7 +1303,7 @@ function Software() {
     ["Creativity", Zap], ["Design", Target], ["Monitoring", ClipboardCheck], ["Business", Headset],
   ] as const;
   return (
-    <section className="bg-secondary/30 py-16 sm:py-24 lg:py-28">
+    <section className="border-t border-border/60 bg-white py-16 sm:py-24 lg:py-28">
       <div className="site-shell text-center">
         <SectionHead tag="Software solutions" title={<>Powering smarter operations for a <span className="text-gradient">future-ready business</span></>}
           text="Operating systems, productivity, security and specialised applications — the right software, licensing and support, backed by trusted global OEMs." />
@@ -788,9 +1385,30 @@ function Consulting() {
 
 function Audit() {
   const steps = [
-    ["VAPT Audit", "Vulnerability assessment and penetration testing through simulated attacks."],
-    ["Comprehensive Reporting", "Detailed findings documented for clear visibility."],
-    ["Mitigation Support", "Expert guidance to resolve identified vulnerabilities."],
+    {
+      t: "VAPT Audit",
+      d: "Vulnerability assessment and penetration testing through simulated attacks.",
+      color: "#0875D1",
+      grad: "from-[#0875D1] to-[#12BDF5]",
+      glow: "rgba(18, 189, 245, 0.55)",
+      phase: "Phase 01 · Assess",
+    },
+    {
+      t: "Comprehensive Reporting",
+      d: "Detailed findings documented for clear visibility.",
+      color: "#8B5CF6",
+      grad: "from-[#6366F1] to-[#EC4899]",
+      glow: "rgba(139, 92, 246, 0.55)",
+      phase: "Phase 02 · Secure",
+    },
+    {
+      t: "Mitigation Support",
+      d: "Expert guidance to resolve identified vulnerabilities.",
+      color: "#10B981",
+      grad: "from-[#06B6D4] to-[#10B981]",
+      glow: "rgba(16, 185, 129, 0.55)",
+      phase: "Phase 03 · Improve",
+    },
   ];
   const cards = [
     ["Cloud Strategy & Roadmap", "Detailed infrastructure assessment with actionable insights for security, reliability and efficiency.", TrendingUp],
@@ -798,26 +1416,97 @@ function Audit() {
     ["Cloud Migration", "Seamless migration of infrastructure, apps and data to AWS, Azure, GCP and private cloud.", Cloud],
   ] as const;
   return (
-    <section className="bg-secondary/30 py-16 sm:py-24 lg:py-28">
+    <section className="border-t border-border/60 bg-white py-16 sm:py-24 lg:py-28">
       <div className="site-shell">
         <SectionHead tag="Audit & compliance" title={<>Assess. Secure. <span className="text-gradient">Improve.</span></>}
           text="Robust security backed by a dedicated security command centre, delivering structured L1–L4 support operations." />
-        <div className="relative grid gap-8 md:grid-cols-3">
-          <motion.div className="absolute left-0 top-7 hidden h-0.5 bg-linear-to-r from-primary to-accent md:block" initial={{ width: 0 }} whileInView={{ width: "100%" }} viewport={{ once: true }} transition={{ duration: 1.5 }} />
-          {steps.map(([t, d], i) => (
-            <Reveal key={t} i={i} variant="rotate" className="relative">
-              <motion.div
-                className="relative z-10 grid size-14 place-items-center rounded-full bg-primary text-xl font-bold text-primary-foreground shadow-[0_10px_24px_-8px_var(--brand)]"
-                whileHover={{ rotate: 360, scale: 1.08 }}
-                transition={{ duration: 0.6 }}
-              >
-                {i + 1}
-              </motion.div>
-              <h3 className="mt-5 text-xl font-bold">{t}</h3>
-              <p className="mt-2 text-muted-foreground">{d}</p>
+
+        {/* Complete 1 -> 2 -> 3 Flow with Colorful Glowing Energy Line */}
+        <div className="relative grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
+          {/* Desktop horizontal colorful glowing flow track connecting badge 1 -> 2 -> 3 */}
+          <div className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-8 hidden h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-slate-200/80 md:block">
+            {/* Scroll-reveal base colorful gradient line */}
+            <motion.div
+              className="h-full w-full rounded-full bg-linear-to-r from-[#0875D1] via-[#8B5CF6] via-[#EC4899] to-[#10B981]"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, ease }}
+              style={{ transformOrigin: "left" }}
+            />
+            {/* Continuous sweeping glowing energy pulse */}
+            <motion.div
+              className="absolute inset-y-0 w-1/3 rounded-full bg-linear-to-r from-transparent via-white to-transparent opacity-95"
+              animate={{ left: ["-35%", "115%"] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "linear" }}
+              style={{ filter: "drop-shadow(0 0 8px #12BDF5)" }}
+            />
+          </div>
+
+          {/* Outer colorful glow aura behind the horizontal flow line */}
+          <motion.div
+            className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-8 hidden h-3 -translate-y-1/2 rounded-full bg-linear-to-r from-[#12BDF5] via-[#EC4899] to-[#10B981] blur-md md:block"
+            initial={{ scaleX: 0, opacity: 0.45 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            animate={{ opacity: [0.35, 0.8, 0.35] }}
+            transition={{
+              scaleX: { duration: 1.4, ease },
+              opacity: { duration: 2.6, repeat: Infinity, ease: "easeInOut" },
+            }}
+            style={{ transformOrigin: "left" }}
+          />
+
+          {/* Mobile vertical glowing flow line */}
+          <div className="pointer-events-none absolute bottom-16 left-7 top-8 w-1 overflow-hidden rounded-full bg-linear-to-b from-[#0875D1] via-[#8B5CF6] to-[#10B981] md:hidden">
+            <motion.div
+              className="absolute inset-x-0 h-1/3 rounded-full bg-linear-to-b from-transparent via-white to-transparent"
+              animate={{ top: ["-35%", "115%"] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+            />
+          </div>
+
+          {steps.map((s, i) => (
+            <Reveal key={s.t} i={i} variant="rotate" className="relative pl-16 md:pl-0">
+              <div className="flex flex-col items-start md:items-center md:text-center">
+                {/* Glowing colorful step node with rotate-on-hover + pulsing halo */}
+                <div className="absolute left-0 top-0 md:relative">
+                  <motion.span
+                    className={`absolute -inset-2 rounded-full bg-linear-to-r ${s.grad} opacity-40 blur-md`}
+                    animate={{ scale: [0.95, 1.25, 0.95], opacity: [0.35, 0.75, 0.35] }}
+                    transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.45, ease: "easeInOut" }}
+                  />
+                  <motion.div
+                    className={`relative z-10 grid size-14 place-items-center rounded-full bg-linear-to-br ${s.grad} text-xl font-extrabold text-white ring-4 ring-white md:size-16`}
+                    style={{ boxShadow: `0 10px 28px -4px ${s.glow}` }}
+                    whileHover={{ rotate: 360, scale: 1.12 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    {i + 1}
+                  </motion.div>
+                </div>
+
+                {/* Flow step card */}
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative mt-0 w-full overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-xs transition-shadow duration-300 hover:shadow-[0_18px_38px_-22px_var(--brand)] md:mt-6"
+                >
+                  <div className={`absolute inset-x-0 top-0 h-1 bg-linear-to-r ${s.grad}`} />
+                  <span
+                    className="inline-block rounded-full px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest"
+                    style={{ backgroundColor: `${s.color}18`, color: s.color }}
+                  >
+                    {s.phase}
+                  </span>
+                  <h3 className="mt-3 text-xl font-bold text-foreground">{s.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{s.d}</p>
+                </motion.div>
+              </div>
             </Reveal>
           ))}
         </div>
+
         <div className="mt-12 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-3">
           {cards.map(([t, d, I], i) => (
             <Reveal key={t} i={i} variant="rotate">
@@ -901,13 +1590,11 @@ function ScrollBar() {
 
 export function Site() {
   return (
-    <motion.div className="relative w-full min-w-0 font-sans" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
-      <SiteAtmosphere />
+    <motion.div className="relative w-full min-w-0 bg-white font-sans" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       <div className="relative z-10 w-full min-w-0 overflow-x-hidden">
         <ScrollBar />
         <Header />
         <Hero />
-        <Marquee />
         <About />
         <Services />
         <Computing />
